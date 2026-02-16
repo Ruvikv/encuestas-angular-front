@@ -1,0 +1,55 @@
+<div class="main-content container mt-4" *ngIf="!loading; else cargando">
+  <h2 class="mb-4">{{ encuesta.nombre }}</h2>
+  <p><strong>Total de respuestas:</strong> {{ encuesta.respuestas?.length }}</p>
+
+  <ng-container *ngFor="let r of encuesta.respuestas">
+    <div
+      class="card mb-4 shadow-sm"
+      *ngIf="r.respuestasAbiertas?.length || r.respuestasOpciones?.length"
+    >
+      <div class="card-body">
+        <!-- Respuestas abiertas -->
+        <div *ngFor="let ra of r.respuestasAbiertas" class="mb-3">
+          <h6 class="fw-bold">{{ ra.pregunta?.texto }}</h6>
+          <input
+            type="text"
+            class="form-control"
+            [value]="ra.texto"
+            disabled
+            readonly
+          />
+        </div>
+
+        <!-- Respuestas con opciones -->
+        <div *ngIf="r.respuestasOpciones?.length">
+          <h6 class="fw-bold">
+            {{ r.respuestasOpciones[0]?.opcion?.pregunta?.texto }}
+          </h6>
+
+          <div *ngFor="let ro of r.respuestasOpciones" class="form-check mb-2">
+            <input
+              [type]="r.respuestasOpciones[0]?.opcion?.pregunta?.tipo === 'OPCION_MULTIPLE_SELECCION_MULTIPLE' ? 'checkbox' : 'radio'"
+              class="form-check-input"
+              [checked]="true"
+              disabled
+            />
+            <label class="form-check-label">{{ ro.opcion?.texto }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #cargando>
+  <div class="d-flex justify-content-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando…</span>
+    </div>
+  </div>
+</ng-template>
+
+<div class="text-center mt-4">
+  <a class="btn btn-primary" routerLink="/">Volver al Inicio</a>
+</div>
+  
